@@ -38,6 +38,8 @@ default schema: planner_app
 use ssl: require
 (adaugi fisierul la ssl ca key)
 
+sysadmin: avnadmin / AVNS_61rHuf2eS1WxPkIueTi / defaultdb
+
 comenzi
 
 CREATE USER 'emma'@'%' IDENTIFIED BY 'emma';
