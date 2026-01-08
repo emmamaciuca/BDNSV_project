@@ -1,0 +1,3 @@
+links bdnv project
+
+https://www.mongodb.com/resources/compare/relational-vs-non-relational-databases
