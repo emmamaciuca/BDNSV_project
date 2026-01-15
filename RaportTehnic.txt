@@ -1,0 +1,98 @@
+Raport Tehnic 
+
+
+Design an experiment comparing at least two database types (e.g., PostgreSQL vs. MongoDB, or MySQL vs. Cassandra).
+
+Initial, bazele de date relaționale au fost dezvoltate ca o noua soluție pentru stocarea si organizarea informațiilor într-un mod structurat si ușor de înțeles. Prin utilizarea tabelelor, a schemelor bine definite si a relațiilor dintre date, aceste sisteme au permis manipularea si interogarea precisă a datelor, reprezentând standardul pentru aplicațiile informatice.
+
+Odată cu dezvoltarea aplicațiilor moderne si creșterea volumului si a complexității datelor, au apărut noi cerințe legate de flexibilitate, scalabilitate si performanta. La aproximativ 30 de ani după apariția bazelor de date relaționale, nevoia de a gestiona date semi-structurate sau nestructurate, precum si de a susține aplicații distribuite a condus la dezvoltarea bazelor de date non-relaționale.
+
+Atât bazele de date relaționale, cât si cele NoSQL urmăresc același obiectiv, furnizarea unor răspunsuri corecte si eficiente la cererile utilizatorului. In acest proiect vom urmări diferențele dintre aceste doua sisteme, modul de organizare a datelor, interogările, mecanismele de consistentă si strategiile de scalare. 
+
+In general, datele gestionate de aceste sisteme pot fi clasificate in două categorii principale. Datele operaționale sunt caracterizate prin actualizări frecvente și necesită un nivel ridicat de consistență, fiind utilizate în operații critice, precum gestionarea soldurilor sau a stării curente a unui sistem. Pe de altă parte, datele analitice sunt colectate pe perioade mai lungi de timp și sunt utilizate pentru analizarea comportamentului utilizatorilor, identificarea tendințelor și luarea deciziilor strategice, unde performanța la citire și procesarea volumelor mari de date joacă un rol esențial.
+
+Model the same dataset (e.g., e-commerce, social network, IoT telemetry) in both systems.
+
+Setul de date utilizat in cadrul acestui proiect modelează un sistem de management al proiectelor, conceput pentru a facilita colaborarea dintre utilizatorii implicați in proiecte comune. Bazele de date includ informații despre utilizatori, proiecte, task-uri si comentarii, precum si relațiile dintre entități. Un utilizator poate participa la mai multe proiecte, având roluri diferite. Fiecare proiect poate conține task-uri, acestea fiind asignate unuia sau mai multor utilizatori. In plus, aceștia pot adăuga comentarii la task-uri, facilitând comunicarea in cadrul echipei. 
+Acest set de date a fost modelat folosind doua tipuri de sisteme de gestionare a bazelor de date, o baza de date relațională, MySQL, si o baza de date NoSQL de tip document, MongoDB. Scopul acestei abordări este evidențierea diferențelor dintre cele doua paradigme de modelare a datelor, păstrând in același timp funcționalitatea si logica proiectului.
+
+Highlight how data modeling differs in relational vs. NoSQL.
+
+Modelul de date SQL, cunoscut si ca modelul de date relațional, reprezintă fundamentul bazelor de date SQL, precum MySQL, MariaDB si PostgreSQL. Acest model se bazează pe o structura rigida si bine definită, unde datele sunt organizate tabelar, în coloane si rânduri. Fiecare tabel corespunde unei entități din lumea reală, atributele fiind descrise prin coloanele tabelului.
+
+Un aspect esențial al modelului relațional este utilizarea unei scheme de date prestabilită, care trebuie definită înainte de inserarea datelor. Schema impune tipurile de date, constrângerile si regulile de validare pentru a preveni inconsistențele si erorile la nivelul bazei de date. Relațiile dintre entități sunt realizate prin intermediul cheilor primare si externe, permițând definirea unor legături clare si sigure intre tabele. Aceasta abordare facilitează modelarea unor structuri complexe si bine normalizate, in care redundanta datelor este minimizată. 
+
+In contextul sistemului MySQL, modelarea datelor presupune un proces de normalizare riguros, prin care datele sunt distribuite in mai multe tabele interconectate, păstrând regulile modelului relațional. MySQL permite scalarea pe orizontala si pe verticala a datelor, fiind potrivite pentru o varietate de workloads si volume de date. 
+
+Considerând ideea proiectului nostru in modelul SQL, datele despre utilizatori, proiecte, task-uri si comentarii sunt stocate in tabele separate, relațiile dintre acestea fiind gestionate de legături de tip one-to-one, one-to-many si many-to-many. Aceasta abordare creste consistentă si integritate datelor, dar poate conduce la interogări complexe, care necesita multiple operații de tip JOIN.
+
+De asemenea, bazele de date relaționale respecta modelul ACID, operațiile fiind tratate sub forma unor tranzacții sigure. Acest lucru influențează modelarea datelor, deoarece structura bazei de date trebuie sa permită menținerea consistenței chiar si in cazul erorilor de sistem sau accesului concurent. In consecință, modelul relațional este potrivit petru aplicații care necesita reguli stricte de integritate si consistentă, lucru ce poate fi dificil de scalat pe orizontala. 
+
+Spre deosebire de modelul relațional, modelul de date NoSQL abordeaza o structura mai flexibilă in ceea ce privește organizarea si stocarea datelor. Acest model este utilizat de baze de date noi, precum MongoDB, Redis sau Cassandra si este conceput pentru a gestiona volume mari de date si cerințe ridicate de scalabilitate. 
+
+NoSQL nu reprezintă un model unic, ci un set de paradigme, incluzând baze de date orientate pe documente, pe coloane, cheie-valoare si bazate pe grafuri (document-oriented, key-value, column-oriented și graph-based). Dintre acestea, bazele de date orientate pe documente, precum MongoDB, sunt cele mai frecvent utilizate pentru flexibilitate oferită. In acest tip de model, datele sunt stocate sub forma de documente JSON/BSON, care pot conține câmpuri variabile si structuri ierarhice.
+
+Un element definitoriu al modelarii NoSQL este lipsa unei scheme rigide, in comparație cu modelul SQL. In MongoDB, documentele dintr-o colecte pot avea structuri diferite, ce permite adaptarea rapidă la schimbări din cerințele aplicației. Relațiile dintre date nu sunt impuse prin chei externe, ci sunt gestionate prin document embedding sau referințe logice. Aceasta libertate oferă un avantaj pentru evoluția rapidă a aplicației, insa necesita atenție sporita asupra consistenței datelor.
+
+In aplicația de management al proiectelor in MongoDB, utilizatorii pot fi înglobați direct in documentele proiectelor, iar informațiile despre task-uri pot conține refeințe directe către proiecte si utilizatori. Aceasta denormalizare reduce necesitatea operațiilor de JOIN si sporește performanta citirilor.  Arhitectura MongoDB este proiectată pentru scalabilitate orizontala, permițând distribuirea datelor pe mai multe noduri si menținerea disponibilității in cazul partiționării rețelei. 
+Diferențele dintre modelarea datelor in bazele de date relaționale si NoSQL reflecta diferențele dintre cele doua arhitecturi. Modelul relațional pune accent pe structura, consistentă si integritate, fiind ideal pentru aplicații care necesita tranzacții complexe si reguli stricte de validare, in timp ce modelul NoSQL prioritizează flexibilitatea, scalabilitatea si performanta, fiind mai potrivit pentru aplicații cu volume mari de date si cerințe de disponibilitate. Astfel, diferențele nu sunt doar de natura structurala, ci influențează direct performanta, scalabilitatea si comportamentul sistemului in diferite condiții. 
+
+Demonstrate CAP vs. ACID trade-offs:
+Identify how each system handles consistency, availability, and partition tolerance.
+To do - get from research
+Simulate a network partition or node failure and describe the behavior.
+
+
+
+Evaluate query complexity and performance:
+
+Complexitatea si performanta interogărilor sunt influențate direct de limbajele de interogare si modelele de date utilizate. Bazele de date relaționale si cele NoSQL oferă mecanisme diferite de procesare a datelor, cea ce conduce la comportamente distincte in ceea ce privește latența si metricile de comparație.
+
+Limbajul SQL, folosit in bazele de date relaționale, permite formularea unor interogări complexe, ce pot îmbina mai multe tabele din schema conform relațiilor definite. Deși acest lucru oferă un nivel ridicat de control si precizie, interogările pot deveni costisitoare din punct de vedere al performantei atunci când lucram cu un volum mare de date sau avem nevoie de acces concurent.
+
+Limbajele de programare NoSQL, precum cele utilizate de MongoDB, sunt concepute pentru a lucra direct cu structuri de date flexibile si nenormalizate. Acest lucru reduce complexitatea interogărilor si favorizează eficiența si scalabilitatea.
+In aceasta secțiune vom realiza o comparație intre MySQL si MongoDB din perspectiva latenței pentru interogări simple si agregate, a throughput-ului si a disponibilității sistemului, evidențiind diferențele dintre sisteme.
+Compare latency for simple and aggregate queries.
+
+Pentru a evalua complexitatea interogărilor și performanța, au fost analizate două tipuri de operații:
+Interogări simple: citire directă după cheie + operații frecvente în aplicații
+Interogări agregate: JOIN-uri / aggregations + operații costisitoare computațional
+
+To see: MongoDBQueries.ipynb SQLQueries.ipynb  (de completat)
+
+
+Use metrics like response time, throughput, availability under stress.
+
+
+Document architecture decisions:
+Justify the selected databases and configurations.
+
+To do - reformulare 
+
+Avantajele bazelor de date relationale: ACID (daca un singur principiu nu este indeplinit, baza de date va reveni la starea dinaintea tranzactiei), acuratetea datelor (sunt utilizate PK si FK), normalizare, simplitate (bazele de date relationale <have been around for so long>, ca a permis tehnologiei sa se dezvolte in acest sens pentru a dezvolta tool-uri usor de utilizat). 
+Dezavantaje: lipsa flexibilitatii (coloanele pot fi definite cu constrangeri pe tipurile de date, de ex:  nr.telefon de o anumita lungime - acest lucru poate reprezenta si un avantaj prin faptul ca datele sunt mai usor de inteles), performanta 
+
+Avantaje bazelor de date non-relationale: flexibilitate (extindere rapida si eficienta a volumului de date), performanta (mai putine join uri) si valabilitate 
+Dezavantaje: lack of standardized query language, challenges with complex queries/joins
+
+Tinand cont de aceste aspecte, este ales modelul.
+In bazele de date relationale, datele sunt fragmentate logic, citirea structurilor de date complexe necesita mai multe tabele, datele sunt normalizate pentru a garanta acest aspect. In bazele de date non-relationale, schema e flexibila, datele accesate impreuna se grupeaza impreuna. De exemplu in proiectul nostru, in MySQL exista 2 tabele separate pentru user si profile (relatie one-to-one), iar in MongoDB in documentul ce reprezinta user-ul exista un camp cu datele din profile (acest lucru a fost posibil in acest caz deoarece e relatie one-to-one, in cazul project-task nu se aplica deoarece e relatie one-to-many, pot aparea task-uri pe parcurs).
+
+
+
+Include ER and NoSQL schema diagrams.
+
+
+
+
+Referinte
+https://www.mongodb.com/resources/compare/relational-vs-non-relational-databases
+https://www.theseus.fi/bitstream/handle/10024/811109/Vatjalainen_Anna.pdf?sequence=2
+https://www.mongodb.com/resources/basics/databases/acid-transactions
+https://www.mongodb.com/resources/products/fundamentals/examples
+
+
+
+
+
+
