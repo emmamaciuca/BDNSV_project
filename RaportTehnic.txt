@@ -1,6 +1,7 @@
 Raport Tehnic 
 
 
+
 Design an experiment comparing at least two database types (e.g., PostgreSQL vs. MongoDB, or MySQL vs. Cassandra).
 
 Initial, bazele de date relaționale au fost dezvoltate ca o noua soluție pentru stocarea si organizarea informațiilor într-un mod structurat si ușor de înțeles. Prin utilizarea tabelelor, a schemelor bine definite si a relațiilor dintre date, aceste sisteme au permis manipularea si interogarea precisă a datelor, reprezentând standardul pentru aplicațiile informatice.
@@ -38,10 +39,67 @@ In aplicația de management al proiectelor in MongoDB, utilizatorii pot fi îngl
 Diferențele dintre modelarea datelor in bazele de date relaționale si NoSQL reflecta diferențele dintre cele doua arhitecturi. Modelul relațional pune accent pe structura, consistentă si integritate, fiind ideal pentru aplicații care necesita tranzacții complexe si reguli stricte de validare, in timp ce modelul NoSQL prioritizează flexibilitatea, scalabilitatea si performanta, fiind mai potrivit pentru aplicații cu volume mari de date si cerințe de disponibilitate. Astfel, diferențele nu sunt doar de natura structurala, ci influențează direct performanta, scalabilitatea si comportamentul sistemului in diferite condiții. 
 
 Demonstrate CAP vs. ACID trade-offs:
-Identify how each system handles consistency, availability, and partition tolerance.
-To do - get from research
-Simulate a network partition or node failure and describe the behavior.
 
+Aceasta secțiune prezintă o analiza comparativă intre bazele de date MySQL si MongoDB, având ca scop evidențierea compromisurilor dintre consistentă, disponibilitate si toleranta la partiționare, conform teoremei CAP. Sunt analizate si principiile ACID si abordarea BASE, pentru a înțelege modul in care fiecare tip de baza de date gestionează tranzacțiile si consistenta datelor.
+Identify how each system handles consistency, availability, and partition tolerance.
+
+Teorema CAP reprezintă un concept fundamental in studiul sistemelor distribuite, analizând compromisurilor dintre trei proprietăți: consistență, disponibilitate si toleranță la partitionare (Consistency, Availability, Partition Tolerance). Aceasta atestă faptul ca orice sistem distribuit poate îndeplini cel mult doua din cele trei proprietăți. Înțelegerea modului in care aceste proprietăți sunt implementate in MySQL si MongoDB oferă o înțelegere clara asupra diferențelor arhitecturale dintre sisteme. 
+
+Consistența 
+In contextul teoremei CAP, consistența presupune ca toate nodurile dintr-un sistem distribuit sa aibă aceleași date la un moment dat (in același moment). Într-un sistem consistent, după finalizarea unei operații de scriere, orice operație de citire ulterioară va returna cea mai recentă stare a datelor.
+
+Bazele de date MySQL prioritizează consistența puternică. Aceasta garantează ca, in urma confirmării unei tranzacții, toate citirile vor reflecta modificările efectuate, menținând integritatea si corectitudinea datelor, chiar si in cazul unei erori de rețea. Acest lucru este esențial pentru aplicațiile care gestionează date importante si necesita o sincronizare strictă a datelor.
+
+MongoDB adoptă un model specific bazelor de date NoSQL, prioritizand disponibilitatea si toleranta la partitionare in detrimentul consistenței puternice. Astfel, după o operație de scriere, pot exista intervale de timp in care nodurile nu sunt sincronizate. Cu toate acestea, MongoDB garantează ca, in final, toate nodurile vor ajunge la o stare consistentă, fapt care permite o flexibilitate si performanta sporita in sistemele distribuite.
+
+
+Disponibilitate 
+Disponibilitatea se referă la capacitatea unui sistem de a răspunde cererilor de citire si scriere, chiar si in cazul unei probleme de rețea sau eșec al unor noduri.
+
+MySql urmărește asigurarea unei disponibilități ridicate prin mecanisme precum replicarea datelor si strategii de failover. Aceste soluții permit continuarea operațiilor cât mai mult timp in situații de defecțiune. 
+
+Bazele de date MongoDB sunt proiectate pentru a menține disponibilitatea chiar si in condiții dificile, gestionarea cererilor fiind permisă si in cazul in care anumite noduri devin indisponibile. Aceasta abordare este potrivită pentru aplicațiile care necesita un nivel ridicat de disponibilitate, sacrificând in schimb temporar consistența datelor.
+
+
+Toleranța la partiționare
+Toleranța la partiționare reprezintă capacitatea unui sistem de a continua sa funcționeze corect in cazul unor întreruperi de comunicare intre nodurile dintr-o retea.
+
+MySQL, la fel ca alte base de date relaționale, întâmpină dificultăți in menținerea toleranței totale la partiționare, aceasta prioritizand consistența si disponibilitatea. In cazul unor partiții de rețea, sacrificarea temporară a disponibilității este necesară pentru a păstra consistența datelor, limitand funcționare completa a sistemului.
+
+MongoDB este conceput cu toleranța la partiționare ca principiu de bază. Prin utilizarea replica set-urilor si a mecanismelor de sharding, sistemul continua sa funcționeze chiar si in cazul întreruperii comunicării dintre noduri. Acest lucru este avantajos pentru aplicații distribuite la scara largă, unde partițiile de rețea sunt comune.
+
+
+In concluzie, MySQL si MongoDB abordează diferit compromisurile impuse de teorema CAP. MySQL este un sistem CA, prioritizând consistența puternică si integritatea datelor, dar acceptând limitări in ceea ce privește toleranța la partiționare. MongoDB, pe de alta parte, este un sistem CP, favorizând toleranța la partiționare. Alegerea intre cele doua sisteme trebuie realizată in funcție de cerințele aplicației si nivelul de compromis intre aceste proprietăți fundamentale. 
+
+
+ACID vs. BASE
+In domeniul bazelor de date, modelele ACID si BASE reprezintă abordări diferite privind gestionarea tranzacțiilor si consistenței datelor. Modelul ACID pune accent pe consistența si integritatea datelor, in timp ce modelul BASE prioritizează disponibilitatea, scalabilitatea si eventuala consistență. Vom arata prin următoarele exemple cum aceste modele funcționează în bazele de date MySQL si MongoDB.
+
+MySQL tratează atomicitatea ca un principiu de baza, astfel toate comenzile dintr-o tranzacție sunt executate într-un singur unitate. Daca o parte eșuează, toată tranzacția eșuează, astfel asigurând consistența datelor. 
+
+Consistența asigură ca baza de date sa respecte regulile si constrângerile predefinite. MySQL utilizează chei primare, străine si constrângeri pentru a garanta validitatea datelor.
+
+Izolarea se referă la modul in care tranzacțiile concurente sunt separate. MySQL permite configurarea nivelurilor de izolare pentru a preveni interferențele intre tranzacții.
+
+Durabilitatea garantează ca, odată ce o tranzacție este confirmată, modificările sale sunt permanente si nu se pierd in cazul unui eșec de sistem. MySQL asigura acest lucru prin mecanisme precum write-ahead logging. 
+
+In MongoDB, operațiile de scriere sunt atomice la nivel de document, inclusiv pentru documentele imbricate (embedded). Pentru operații care implica mai multe documente, MongoDB oferă suport pentru tranzacții distribuite in cadrul replica set-urilor si clusterelor sharded.
+
+MongoDB permite atât normalizarea, cât si duplicarea datelor, in funcție de cerințele aplicației. In cazul duplicării, consistența poate varia unele aplicații necesita consistentă imediată, in timp ce altele permit citirea unor date învechite.
+
+MongoDB suportă izolarea prin mecanismul de lock manager. Atunci când mai mulți utilizatori încearcă sa modifice aceleași date, accesul este controlat astfel încât modificările sa nu se suprapună.
+
+MongoDB utilizeaza un jurnal de operații (OpLog), cu informații despre modificările efectuate, pentru susținerea durabilității. In cazul unui eșec de sistem, OpLog-ul permite refacerea stării bazei de date după repornire.
+
+MySQL, bazat pe modelul ACID, oferă un nivel ridicat de consistentă si integritate a datelor, fiind potrivit pentru aplicații in care corectitudinea datelor este critică. Fiecare tranzacție este tratată ca o unitate indivizibilă, iar mecanismele stricte de control asigura fiabilitatea datelor.
+
+MongoDB, construit pe principiile BASE, prioritizează disponibilitatea, scalabilitatea si flexibilitatea, fiind potrivit pentru aplicații care necesită un volum mare de operații de citire si scriere. Diferențele dintre cele doua modele evidențiază compromisurile necesare in alegerea unei baze de date in funcție de cerințele aplicației. 
+
+Exemple practice in limbajul SQL si MongoDB Query Language se găsesc in fișierul ACIDscripts.ipynb
+
+
+Simulate a network partition or node failure and describe the behavior.
+To do
 
 
 Evaluate query complexity and performance:
@@ -90,6 +148,8 @@ https://www.mongodb.com/resources/compare/relational-vs-non-relational-databases
 https://www.theseus.fi/bitstream/handle/10024/811109/Vatjalainen_Anna.pdf?sequence=2
 https://www.mongodb.com/resources/basics/databases/acid-transactions
 https://www.mongodb.com/resources/products/fundamentals/examples
+https://www.ibm.com/think/topics/cap-theorem
+
 
 
 
