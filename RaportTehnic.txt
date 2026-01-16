@@ -12,10 +12,15 @@ Atât bazele de date relaționale, cât si cele NoSQL urmăresc același obiecti
 
 In general, datele gestionate de aceste sisteme pot fi clasificate in două categorii principale. Datele operaționale sunt caracterizate prin actualizări frecvente și necesită un nivel ridicat de consistență, fiind utilizate în operații critice, precum gestionarea soldurilor sau a stării curente a unui sistem. Pe de altă parte, datele analitice sunt colectate pe perioade mai lungi de timp și sunt utilizate pentru analizarea comportamentului utilizatorilor, identificarea tendințelor și luarea deciziilor strategice, unde performanța la citire și procesarea volumelor mari de date joacă un rol esențial.
 
+
+
 Model the same dataset (e.g., e-commerce, social network, IoT telemetry) in both systems.
 
 Setul de date utilizat in cadrul acestui proiect modelează un sistem de management al proiectelor, conceput pentru a facilita colaborarea dintre utilizatorii implicați in proiecte comune. Bazele de date includ informații despre utilizatori, proiecte, task-uri si comentarii, precum si relațiile dintre entități. Un utilizator poate participa la mai multe proiecte, având roluri diferite. Fiecare proiect poate conține task-uri, acestea fiind asignate unuia sau mai multor utilizatori. In plus, aceștia pot adăuga comentarii la task-uri, facilitând comunicarea in cadrul echipei. 
 Acest set de date a fost modelat folosind doua tipuri de sisteme de gestionare a bazelor de date, o baza de date relațională, MySQL, si o baza de date NoSQL de tip document, MongoDB. Scopul acestei abordări este evidențierea diferențelor dintre cele doua paradigme de modelare a datelor, păstrând in același timp funcționalitatea si logica proiectului.
+
+
+
 
 Highlight how data modeling differs in relational vs. NoSQL.
 
@@ -25,32 +30,37 @@ Un aspect esențial al modelului relațional este utilizarea unei scheme de date
 
 In contextul sistemului MySQL, modelarea datelor presupune un proces de normalizare riguros, prin care datele sunt distribuite in mai multe tabele interconectate, păstrând regulile modelului relațional. MySQL permite scalarea pe orizontala si pe verticala a datelor, fiind potrivite pentru o varietate de workloads si volume de date. 
 
-Considerând ideea proiectului nostru in modelul SQL, datele despre utilizatori, proiecte, task-uri si comentarii sunt stocate in tabele separate, relațiile dintre acestea fiind gestionate de legături de tip one-to-one, one-to-many si many-to-many. Aceasta abordare creste consistentă si integritate datelor, dar poate conduce la interogări complexe, care necesita multiple operații de tip JOIN.
+Considerând ideea proiectului nostru în modelul SQL, datele despre utilizatori, proiecte, task-uri și comentarii sunt stocate în tabele separate, relațiile dintre acestea fiind gestionate de legături de tip one-to-one, one-to-many și many-to-many. Această abordare crește nivelul de consistență și integritate datelor, dar poate conduce la interogări complexe, care necesita multiple operații de tip JOIN.
 
-De asemenea, bazele de date relaționale respecta modelul ACID, operațiile fiind tratate sub forma unor tranzacții sigure. Acest lucru influențează modelarea datelor, deoarece structura bazei de date trebuie sa permită menținerea consistenței chiar si in cazul erorilor de sistem sau accesului concurent. In consecință, modelul relațional este potrivit petru aplicații care necesita reguli stricte de integritate si consistentă, lucru ce poate fi dificil de scalat pe orizontala. 
+De asemenea, bazele de date relaționale respecta modelul ACID, operațiile fiind tratate sub forma unor tranzacții sigure. Acest lucru influențează modelarea datelor, deoarece structura bazei de date trebuie sa permită menținerea consistenței chiar si in cazul erorilor de sistem sau accesului concurent. În consecință, modelul relațional este potrivit petru aplicații care necesită reguli stricte de integritate si consistență, lucru ce poate fi dificil de scalat pe orizontală. 
 
-Spre deosebire de modelul relațional, modelul de date NoSQL abordeaza o structura mai flexibilă in ceea ce privește organizarea si stocarea datelor. Acest model este utilizat de baze de date noi, precum MongoDB, Redis sau Cassandra si este conceput pentru a gestiona volume mari de date si cerințe ridicate de scalabilitate. 
+Spre deosebire de modelul relațional, modelul de date NoSQL abordează o structura mai flexibilă in ceea ce privește organizarea si stocarea datelor. Acest model este utilizat de baze de date noi, precum MongoDB, Redis sau Cassandra și este conceput pentru a gestiona volume mari de date și cerințe ridicate de scalabilitate. 
 
-NoSQL nu reprezintă un model unic, ci un set de paradigme, incluzând baze de date orientate pe documente, pe coloane, cheie-valoare si bazate pe grafuri (document-oriented, key-value, column-oriented și graph-based). Dintre acestea, bazele de date orientate pe documente, precum MongoDB, sunt cele mai frecvent utilizate pentru flexibilitate oferită. In acest tip de model, datele sunt stocate sub forma de documente JSON/BSON, care pot conține câmpuri variabile si structuri ierarhice.
+NoSQL nu reprezintă un model unic, ci un set de paradigme, incluzând baze de date orientate pe documente, pe coloane, cheie-valoare si bazate pe grafuri (document-oriented, key-value, column-oriented și graph-based). Dintre acestea, bazele de date orientate pe documente, precum MongoDB, sunt cele mai frecvent utilizate pentru flexibilitate oferită. In acest tip de model, datele sunt stocate sub formă de documente JSON/BSON, care pot conține câmpuri variabile și structuri ierarhice.
 
-Un element definitoriu al modelarii NoSQL este lipsa unei scheme rigide, in comparație cu modelul SQL. In MongoDB, documentele dintr-o colecte pot avea structuri diferite, ce permite adaptarea rapidă la schimbări din cerințele aplicației. Relațiile dintre date nu sunt impuse prin chei externe, ci sunt gestionate prin document embedding sau referințe logice. Aceasta libertate oferă un avantaj pentru evoluția rapidă a aplicației, insa necesita atenție sporita asupra consistenței datelor.
+Un element definitoriu al modelarii NoSQL este lipsa unei scheme rigide, in comparație cu modelul SQL. În MongoDB, documentele dintr-o colecție pot avea structuri diferite, ce permite adaptarea rapidă la schimbări din cerințele aplicației. Relațiile dintre date nu sunt impuse prin chei externe, ci sunt gestionate prin document embedding sau referințe logice. Această libertate oferă un avantaj pentru evoluția rapidă a aplicației, însă necesită atenție sporită asupra consistenței datelor.
 
 In aplicația de management al proiectelor in MongoDB, utilizatorii pot fi înglobați direct in documentele proiectelor, iar informațiile despre task-uri pot conține refeințe directe către proiecte si utilizatori. Aceasta denormalizare reduce necesitatea operațiilor de JOIN si sporește performanta citirilor.  Arhitectura MongoDB este proiectată pentru scalabilitate orizontala, permițând distribuirea datelor pe mai multe noduri si menținerea disponibilității in cazul partiționării rețelei. 
 Diferențele dintre modelarea datelor in bazele de date relaționale si NoSQL reflecta diferențele dintre cele doua arhitecturi. Modelul relațional pune accent pe structura, consistentă si integritate, fiind ideal pentru aplicații care necesita tranzacții complexe si reguli stricte de validare, in timp ce modelul NoSQL prioritizează flexibilitatea, scalabilitatea si performanta, fiind mai potrivit pentru aplicații cu volume mari de date si cerințe de disponibilitate. Astfel, diferențele nu sunt doar de natura structurala, ci influențează direct performanta, scalabilitatea si comportamentul sistemului in diferite condiții. 
 
+
+
+
 Demonstrate CAP vs. ACID trade-offs:
 
 Aceasta secțiune prezintă o analiza comparativă intre bazele de date MySQL si MongoDB, având ca scop evidențierea compromisurilor dintre consistentă, disponibilitate si toleranta la partiționare, conform teoremei CAP. Sunt analizate si principiile ACID si abordarea BASE, pentru a înțelege modul in care fiecare tip de baza de date gestionează tranzacțiile si consistenta datelor.
+
+
 Identify how each system handles consistency, availability, and partition tolerance.
 
-Teorema CAP reprezintă un concept fundamental in studiul sistemelor distribuite, analizând compromisurilor dintre trei proprietăți: consistență, disponibilitate si toleranță la partitionare (Consistency, Availability, Partition Tolerance). Aceasta atestă faptul ca orice sistem distribuit poate îndeplini cel mult doua din cele trei proprietăți. Înțelegerea modului in care aceste proprietăți sunt implementate in MySQL si MongoDB oferă o înțelegere clara asupra diferențelor arhitecturale dintre sisteme. 
+Teorema CAP reprezintă un concept fundamental in studiul sistemelor distribuite, analizând compromisurile dintre trei proprietăți: consistență, disponibilitate si toleranță la partitionare (Consistency, Availability, Partition Tolerance). Aceasta atestă faptul ca orice sistem distribuit poate îndeplini cel mult doua din cele trei proprietăți. Înțelegerea modului in care aceste proprietăți sunt implementate in MySQL si MongoDB oferă o înțelegere clara asupra diferențelor arhitecturale dintre sisteme. 
 
 Consistența 
 In contextul teoremei CAP, consistența presupune ca toate nodurile dintr-un sistem distribuit sa aibă aceleași date la un moment dat (in același moment). Într-un sistem consistent, după finalizarea unei operații de scriere, orice operație de citire ulterioară va returna cea mai recentă stare a datelor.
 
-Bazele de date MySQL prioritizează consistența puternică. Aceasta garantează ca, in urma confirmării unei tranzacții, toate citirile vor reflecta modificările efectuate, menținând integritatea si corectitudinea datelor, chiar si in cazul unei erori de rețea. Acest lucru este esențial pentru aplicațiile care gestionează date importante si necesita o sincronizare strictă a datelor.
+Bazele de date MySQL prioritizează consistența puternică. Aceasta garantează ca, in urma confirmării unei tranzacții, toate citirile vor reflecta modificările efectuate, menținând integritatea si corectitudinea datelor, chiar si in cazul unei erori de rețea. Acest lucru este esențial pentru aplicațiile care gestionează date importante si necesită o sincronizare strictă a datelor.
 
-MongoDB adoptă un model specific bazelor de date NoSQL, prioritizand disponibilitatea si toleranta la partitionare in detrimentul consistenței puternice. Astfel, după o operație de scriere, pot exista intervale de timp in care nodurile nu sunt sincronizate. Cu toate acestea, MongoDB garantează ca, in final, toate nodurile vor ajunge la o stare consistentă, fapt care permite o flexibilitate si performanta sporita in sistemele distribuite.
+MongoDB adoptă un model specific bazelor de date NoSQL, prioritizând disponibilitatea si toleranța la partiționare in detrimentul consistenței puternice. Astfel, după o operație de scriere, pot exista intervale de timp in care nodurile nu sunt sincronizate. Cu toate acestea, MongoDB garantează ca, in final, toate nodurile vor ajunge la o stare consistentă, fapt care permite o flexibilitate si performanta sporita in sistemele distribuite.
 
 
 Disponibilitate 
@@ -64,7 +74,7 @@ Bazele de date MongoDB sunt proiectate pentru a menține disponibilitatea chiar 
 Toleranța la partiționare
 Toleranța la partiționare reprezintă capacitatea unui sistem de a continua sa funcționeze corect in cazul unor întreruperi de comunicare intre nodurile dintr-o retea.
 
-MySQL, la fel ca alte base de date relaționale, întâmpină dificultăți in menținerea toleranței totale la partiționare, aceasta prioritizand consistența si disponibilitatea. In cazul unor partiții de rețea, sacrificarea temporară a disponibilității este necesară pentru a păstra consistența datelor, limitand funcționare completa a sistemului.
+MySQL, la fel ca alte baze de date relaționale, întâmpină dificultăți in menținerea toleranței totale la partiționare, aceasta prioritizand consistența si disponibilitatea. In cazul unor partiții de rețea, sacrificarea temporară a disponibilității este necesară pentru a păstra consistența datelor, limitand funcționare completa a sistemului.
 
 MongoDB este conceput cu toleranța la partiționare ca principiu de bază. Prin utilizarea replica set-urilor si a mecanismelor de sharding, sistemul continua sa funcționeze chiar si in cazul întreruperii comunicării dintre noduri. Acest lucru este avantajos pentru aplicații distribuite la scara largă, unde partițiile de rețea sunt comune.
 
@@ -102,6 +112,7 @@ Simulate a network partition or node failure and describe the behavior.
 To do
 
 
+
 Evaluate query complexity and performance:
 
 Complexitatea si performanta interogărilor sunt influențate direct de limbajele de interogare si modelele de date utilizate. Bazele de date relaționale si cele NoSQL oferă mecanisme diferite de procesare a datelor, cea ce conduce la comportamente distincte in ceea ce privește latența si metricile de comparație.
@@ -119,27 +130,28 @@ Interogări agregate: JOIN-uri / aggregations + operații costisitoare computaț
 To see: MongoDBQueries.ipynb SQLQueries.ipynb  (de completat)
 
 
+
+
 Use metrics like response time, throughput, availability under stress.
+
 
 
 Document architecture decisions:
 Justify the selected databases and configurations.
+ 
+Database Selection
+MySQL a fost preferat în locul altor baze de date relaționale, precum Oracle, Microsoft SQL Server, PostgreSQL, datorită simplității implementării și performanței bune pentru operații comune, precum interogările simple și gestionarea relațiilor one-to-one sau one-to-many. MySQL oferă un ecosistem mai ușor de integrat cu instrumentele utilizate în stack-ul tehnologic. Microsoft SQL Server este orientat în principal spre ecosisteme Windows, PostgreSQL și Oracle pot prezenta dificultăți de configurare, iar MySQL oferă un ecosistem larg de tool-uri și resurse, experiența anterioară în utilizarea acestuia contribuind la o implementare și gestionare optimă a proiectului.
 
-To do - reformulare 
-
-Avantajele bazelor de date relationale: ACID (daca un singur principiu nu este indeplinit, baza de date va reveni la starea dinaintea tranzactiei), acuratetea datelor (sunt utilizate PK si FK), normalizare, simplitate (bazele de date relationale <have been around for so long>, ca a permis tehnologiei sa se dezvolte in acest sens pentru a dezvolta tool-uri usor de utilizat). 
-Dezavantaje: lipsa flexibilitatii (coloanele pot fi definite cu constrangeri pe tipurile de date, de ex:  nr.telefon de o anumita lungime - acest lucru poate reprezenta si un avantaj prin faptul ca datele sunt mai usor de inteles), performanta 
-
-Avantaje bazelor de date non-relationale: flexibilitate (extindere rapida si eficienta a volumului de date), performanta (mai putine join uri) si valabilitate 
-Dezavantaje: lack of standardized query language, challenges with complex queries/joins
-
-Tinand cont de aceste aspecte, este ales modelul.
-In bazele de date relationale, datele sunt fragmentate logic, citirea structurilor de date complexe necesita mai multe tabele, datele sunt normalizate pentru a garanta acest aspect. In bazele de date non-relationale, schema e flexibila, datele accesate impreuna se grupeaza impreuna. De exemplu in proiectul nostru, in MySQL exista 2 tabele separate pentru user si profile (relatie one-to-one), iar in MongoDB in documentul ce reprezinta user-ul exista un camp cu datele din profile (acest lucru a fost posibil in acest caz deoarece e relatie one-to-one, in cazul project-task nu se aplica deoarece e relatie one-to-many, pot aparea task-uri pe parcurs).
+MongoDB a fost ales pentru flexibilitate și scalabilitate, documentele ce conțin informații se pot modifica sau extinde rapid. Schema flexibilă permite gruparea datelor care sunt accesate împreună într-un singur document, reducând necesitatea de join-uri și crescând performanța. În proiectul nostru, acest lucru a fost aplicat, de exemplu, pentru datele de profil ale utilizatorilor: în MongoDB, informațiile profilului sunt incluse direct în documentul utilizatorului, ceea ce simplifică accesul și actualizarea datelor pentru relații one-to-one.
 
 
+About System Configurations
+Am ales serviciile cloud oferite de Aiven deoarece permit crearea rapidă și sigură a unei instanțe MySQL accesibile de la distanță, fără a fi nevoie să gestionăm servere fizice sau configurări locale complexe. Această soluție facilitează colaborarea între membrii echipei, oferă un plan gratuit potrivit pentru proiecte de dimensiuni mici și este ușor de utilizat, permițându-ne să ne concentrăm asupra dezvoltării aplicației în loc să gestionăm infrastructura. 
+Pentru partea de date NoSQL, datele au fost modelate într-un cluster dedicat disponibil în MongoDB Atlas, pentru a facilita gestionarea și organizarea eficientă a dataset-ului aplicației. Serviciul cloud oferit de MongoDB permite accesul securizat la cluster, facilitând colaborarea între membrii echipei și asigurând scalabilitate, disponibilitate constantă și management simplificat al bazei de date.
 
-Include ER and NoSQL schema diagrams.
 
+
+Include ER and NoSQL schema diagrams. (Diagramele ER și NoSQL sunt incluse în folderul ./diagrams)
 
 
 
