@@ -109,7 +109,19 @@ Exemple practice in limbajul SQL si MongoDB Query Language se găsesc in fișier
 
 
 Simulate a network partition or node failure and describe the behavior.
-To do
+
+MongoDB
+În acest experiment am analizat comportamentul Targeted Queries într-un cluster MongoDB sharded. Un Targeted Query este un query care include shard key-ul colecției, în cazul nostru câmpul deadline. Astfel, router-ul MongoDB (mongos) poate direcționa cererea direct către shard-ul care conține datele relevante, ceea ce este mult mai eficient decât un query de tip broadcast, care interoghează toate shard-urile.
+
+Am folosit baza de date PlannerApp și colecția task_sharding, sharded pe câmpul deadline. Clusterul nostru conține cel puțin două shard-uri: rssh1, care este disponibil, și rssh2, care a fost oprit intenționat pentru a simula un node failure. Scopul a fost să observăm comportamentul interogărilor atunci când shard-ul corespunzător este disponibil versus când este offline.
+
+Când am rulat un Targeted Query pentru un deadline care se află pe shard-ul disponibil (rssh1), MongoDB a identificat corect shard-ul, iar funcția noastră a afișat că query-ul a fost direcționat cu succes și care shard a fost accesat. Chiar dacă nu exista un document exact cu acel deadline, router-ul a trimis query-ul doar către shard-ul corect, demonstrând funcționarea corectă a Targeted Queries pe shard-uri active.
+
+Când am rulat un query pentru un deadline care se afla pe shard-ul oprit (rssh2), metoda .explain() a generat o eroare de tip OperationFailure. Mesajul de eroare indica faptul că shard-ul nu era disponibil și că nu s-a putut găsi un nod corespunzător care să satisfacă read preference-ul setat (primary). Funcția noastră a prins această eroare și a raportat că shard-ul sau nodul este offline, oprind execuția query-ului. Aceasta demonstrează că Targeted Queries nu pot fi procesate dacă shard-ul relevant este indisponibil, subliniind necesitatea de a implementa fault tolerance și gestionarea erorilor în aplicații care utilizează date sharded.
+
+În concluzie, experimentul arată că Targeted Queries permit acces rapid și eficient la datele corecte atunci când shard-ul este disponibil, iar shard-urile offline duc la eșecul query-ului, necesitând implementarea de strategii pentru toleranța la erori și replicare în cluster.
+
+
 
 
 
