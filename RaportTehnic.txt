@@ -135,11 +135,41 @@ Limbajele de programare NoSQL, precum cele utilizate de MongoDB, sunt concepute 
 In aceasta secțiune vom realiza o comparație intre MySQL si MongoDB din perspectiva latenței pentru interogări simple si agregate, a throughput-ului si a disponibilității sistemului, evidențiind diferențele dintre sisteme.
 Compare latency for simple and aggregate queries.
 
-Pentru a evalua complexitatea interogărilor și performanța, au fost analizate două tipuri de operații:
-Interogări simple: citire directă după cheie + operații frecvente în aplicații
-Interogări agregate: JOIN-uri / aggregations + operații costisitoare computațional
+Pentru a evalua complexitatea și performanța interogărilor în MySQL si MongoDB, am realizat o analiza practica bazata pe un set de interogări uzuale, specifice unei aplicații de tip Project Management. Principalul scop al experimentului a fost compararea latenței pentru interogări simple si agregate, precum si observarea diferențelor de exprimare si execuție in bazele de date relaționale si NoSQL.
+Masurarea performantei a fost realizată prin cronometrarea timpului de execuție utilizând funcții ajutătoare ce calculează timpul de răspuns in milisecunde.
+Interogările simple au inclus operații de tip CRUD, având ca scop evaluarea performanței operațiilor de bază. In MySQL, interogările simple implica de multe ori relații dintre mai multe tabele, chiar si pentru informații uzuale precum datele de autentificare al unui utilizator. Acest lucru necesită utilizarea operații de JOIN, ceea ce crește complexitatea interogării si poate influența timpul de execuție. 
 
-To see: MongoDBQueries.ipynb SQLQueries.ipynb  (de completat)
+In MongoDB, aceleași informații sunt stocate adesea in cadrul aceluiași document, permițând interogarea datelor într-un mod mai simplu, fără a fi necesare operații echivalente JOIN-urilor. Acest lucru conduce la timpi de răspuns mai mici si la un număr mai mic de documente examinate.
+
+De asemenea, MongoDB a demonstrat o performanță mai bună in cazul operațiilor de inserare, actualizare si ștergere, datorită naturii sale orientate pe documente, in timp ce MySQL a oferit un control mai strict asupra integrității datelor prin constrângeri.
+
+Interogările agregate au avut ca scop obținerea unor informații sintetizate, date analitice ce combina mai multe entități din scheme.
+
+In MySQL, cerințele au fost implementate folosind operații complexe de tip JOIN, GROUP BY, COUNT, MIN si ORDER BY. Deși limbajul SQL oferă o sintaxa clara pentru astfel de operații, complexitatea interogărilor crește odată cu numărul de tabele implicate, ceea ce poate afecta performanta. 
+
+In MongoDB, agregările au fost realizate folosind pipeline-uri, combinând $match, $lookup, $group, $project si $sort. Deși sintaxa poate deveni mai complicată, pipeline-urile permit procesarea datelor într-un mod eficient, ce reduce timpul de execuție. 
+
+Rezultatele finale ale experimentului arată faptul ca interogările simple au timpi reduși in ambele sisteme, însa MongoDB beneficiază de un avantaj atunci când datele sunt denormalizate. Totodată, interogările complexe tind sa aibă latență mai mare in MySQL din cauza JOIN-urilor multiple.
+
+In concluzie, compararea MySQL si MongoDB din perspectiva complexității si performantei interogărilor evidențiază diferențele dintre modele SQL si NoSQL. MySQL oferă consistență si claritate prin interogări standardizate, fiind potrivit pentru aplicații ce necesita integritatea strictă a datelor. MongoDB excelează in flexibilitate si performanță pentru citiri si agregări frecvente, in special in aplicații distribuite.
+
+
+Use metrics like response time, throughput, availability under stress.
+
+Performanța bazelor de date MySQL si MongoDB a fost evaluată folosind trei metrici fundamentale: timpul de răspuns, throughput si disponibilitatea sub stres. Comportamentul a fost observat in scenarii uzuale pentru o aplicație de tip Planner App, implicând atât interogări simple cât și agregate. 
+
+Timpul de răspuns a fost măsurat prin înregistrarea duratei de execuție pentru fiecare interogare, utilizând funcții ajutătoare de cronometrare. In MySQL, fiecare query a fost executat folosind cursorul Python, iar rezultatele au fost colectate înainte de calcularea timpului total de execuție. Pentru MongoDB, am folosit aceeași abordare, folosind funcții din modulul PyMongo. Rezultatele au indicat faptul ca MongoDB oferă timpi de răspuns mai reduși pentru operații de tip CRUD, in timp ce MySQL prezintă un comportament stabil si predictibil in cazul interogărilor relaționale. 
+
+Throughput-ul a fost evaluat prin executarea repetată a aceleiași interogări într-un interval de timp determinat si calcularea numărului de operații procesate pe secunda. Pentru ambele baze de date, interogările au fost rulate într-un loop de un număr fix de iterații. MongoDB a demonstrat un throughput mai ridicat într-un scenariu de citire simplă din baza de date, respectiv 27 queries pe secunda, in timp ce MySQL a efectuat 5 queries pe secunda. 
+
+Disponibilitatea sub stres a fost analizată prin simularea unui volum ridicat de cereri consecutive, rulând aceas interogare de sute de ori si monitorizând eventualele erori sau eșecuri de execuție. Prin calcularea procentului de operații executate cu succes raportat la numărul total de cereri, am permis evaluarea rezilienței aplicației in condiții de încărcare intensă. Atât MySQL, cât si MongoDB au menținut o disponibilitate ridicată, fără erori in timpul testelor. 
+
+Pe lângă metricile de performanta, am analizat si planurile de execuție pentru a înțelege modul in care fiecare sistem procesează interogările. In MySQL, acest lucru a fost analizat cu ajutorul comenzilor EXPLAIN si EXPLAIN ANALYZE, iar in MongoDB am folosit metoda explain().
+
+In concluzie, utilizarea metricilor de timpi de răspuns, throughput si disponibilitate sub stres, împreună cu analiza planurilor de execuție folosind explain, a permis o evaluare detailată a performanței MySQL si MongoDB. Acest lucru a susținut faptul ca MongoDB este mai potrivit pentru scenarii orientate pe citiri si scrieri rapide, in timp ce MySQL oferă avantaje in aplicații ce prioritizează consistența strictă si relații complexe între entități.
+
+Codul sursa se afla in folder-ul “query metrics”, in fișierele “MongoQueries.ipynb” si “SQLQueries.ipynb”.
+
 
 
 
