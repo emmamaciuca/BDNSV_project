@@ -1,0 +1,56 @@
+version: "3.8"
+
+services:
+  mysql-primary:
+    image: mysql:8.0
+    container_name: mysql-primary
+    command: --server-id=1 --log-bin=mysql-bin --binlog-format=ROW
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: PlannerApp
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: apppass
+    ports:
+      - "33061:3306"
+    volumes:
+      - mysql-primary-data:/var/lib/mysql
+    networks:
+      - mysql-net
+
+  mysql-replica1:
+    image: mysql:8.0
+    container_name: mysql-replica1
+    command: --server-id=2 --relay-log=relay-bin --log-bin=mysql-bin --read-only=1
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "33062:3306"
+    volumes:
+      - mysql-replica1-data:/var/lib/mysql
+    networks:
+      - mysql-net
+    depends_on:
+      - mysql-primary
+
+  mysql-replica2:
+    image: mysql:8.0
+    container_name: mysql-replica2
+    command: --server-id=3 --relay-log=relay-bin --log-bin=mysql-bin --read-only=1
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+    ports:
+      - "33063:3306"
+    volumes:
+      - mysql-replica2-data:/var/lib/mysql
+    networks:
+      - mysql-net
+    depends_on:
+      - mysql-primary
+
+networks:
+  mysql-net:
+
+volumes:
+  mysql-primary-data:
+  mysql-replica1-data:
+  mysql-replica2-data:
