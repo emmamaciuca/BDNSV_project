@@ -89,6 +89,12 @@ Pe lângă metricile de performanta, am analizat si planurile de execuție pentr
 <img width="250" height="300" alt="image" src="https://github.com/user-attachments/assets/2e1f0cce-77ef-4bab-a3b3-461f22d47466" />
 
 
+## Video demonstrations:
+
+Vizualizarea distributiei datelor în Cluster (Demo Video): 
+https://drive.google.com/file/d/1xBKtI8pzAkvoTLOy-qaff_PLcOfZCec1/view?usp=sharing
+
+
 
 
 
