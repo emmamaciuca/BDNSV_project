@@ -46,6 +46,23 @@ Conectarea la bazele de date se face prin variabile de mediu definite într-un f
 
 În cadrul acestui proiect nu a fost utilizată o mașină virtuală. Bazele de date sunt rulate ca servicii cloud gestionate.
 
+## Tool versions
+
+Database Server : mysql Ver 8.0.42 for Win64 on x86_64 (MySQL Community Server - GPL)
+Client GUI : MySQL Workbench 8.0.41
+
+MongoDB Server: 8.0.17 (in Cloud)
+MongoDB Compass: 1.48.2 (local pe Windows)
+
+Docker version 28.5.1
+Docker Compose version v2.40.2
+
+Specificatiile instantei de cloud utilizate pentru baza de date MySQL
+Node Specification: 1 vCPU (Virtual CPU).
+Memory (RAM): 1 GB.
+Storage: 1 GB (cu o rata de utilizare de ~29%). 
+Hosting: Managed Cloud Instance (Aiven).
+
 ## Relevant Code Snippets
 
 În cadrul exercițiului 3, măsurarea performanței a fost realizată prin cronometrarea timpului de execuție utilizând funcții ajutătoare ce calculează timpul de răspuns in milisecunde. Mai jos sunt atașate fragmentele de cod relevante. 
@@ -94,7 +111,5 @@ Pe lângă metricile de performanta, am analizat si planurile de execuție pentr
 Vizualizarea distributiei datelor în Cluster (Demo Video): 
 https://drive.google.com/file/d/1xBKtI8pzAkvoTLOy-qaff_PLcOfZCec1/view?usp=sharing
 
-
-
-
-
+Executia codului:
+https://drive.google.com/file/d/1sOpfu36Vm1Hnvr5rPEmVClOdqNu15ZTd/view?usp=sharing
