@@ -3,6 +3,13 @@
 ### Planner App
 Acest proiect realizează o analiză comparativă între două tipuri de baze de date, una relațională (MySQL) și una NoSQL (MongoDB), folosind un set comun de date modelat pentru o aplicație de tip Planner App. Studiul acoperă diferențe de arhitectură, modelare a datelor, limbaje de interogare, consistență, performanță, toleranță la partiționare.
 
+### Structură repository
+- Documentația proiectului se găsește în fișierul *RaportTehnic.pdf*
+- Diagramele se află în format jpeg, în folderul *diagrams*
+- Codul pentru exemplificarea modelului ACID se găsește în fișierul *ACIDscripts.ipynb*
+- Simulările pentru node failure se află în folderele *node_failure_mongodb*, respectiv *node_failure_mysql*
+- Interogările pentru exericițiul 3 se găsesc în folderul *query_performance*
+
 ## System Architecture
 Arhitectura sistemului este bazată pe două componente principale de stocare a datelor:
 - o bază de date relațională MySQL
