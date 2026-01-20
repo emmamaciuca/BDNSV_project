@@ -49,18 +49,25 @@ Conectarea la bazele de date se face prin variabile de mediu definite într-un f
 ## Tool versions
 
 Database Server : mysql Ver 8.0.42 for Win64 on x86_64 (MySQL Community Server - GPL)
+
 Client GUI : MySQL Workbench 8.0.41
 
 MongoDB Server: 8.0.17 (in Cloud)
+
 MongoDB Compass: 1.48.2 (local pe Windows)
 
 Docker version 28.5.1
+
 Docker Compose version v2.40.2
 
-Specificatiile instantei de cloud utilizate pentru baza de date MySQL
+#### Specificatiile instantei de cloud utilizate pentru baza de date MySQL
+
 Node Specification: 1 vCPU (Virtual CPU).
+
 Memory (RAM): 1 GB.
+
 Storage: 1 GB (cu o rata de utilizare de ~29%). 
+
 Hosting: Managed Cloud Instance (Aiven).
 
 ## Relevant Code Snippets
